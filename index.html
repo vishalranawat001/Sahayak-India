@@ -260,6 +260,22 @@
   body.dark-mode .fav-btn.saved { background: #7f1d1d; border-color: #991b1b; }
   body.dark-mode .btn-outline { background: #1e293b; color: #93c5fd; border-color: #93c5fd; }
   body.dark-mode .deadline-tag { background: #7f1d1d; color: #fecaca; border-color: #991b1b; }
+
+  /* ─── FOOTER LINKS & TEXT PAGES ─── */
+  .footer-links { display: flex; justify-content: center; gap: 20px; margin-top: 12px; flex-wrap: wrap; }
+  .footer-links a { color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+  .footer-links a:hover { text-decoration: underline; color: var(--saffron); }
+  .text-page-content { padding: 24px; font-family: 'Noto Sans Devanagari', sans-serif; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .text-page-content h2 { color: var(--navy); margin-bottom: 16px; font-size: 20px; font-weight: 800; }
+  .text-page-content h3 { color: var(--navy); margin-top: 20px; margin-bottom: 10px; font-size: 16px; font-weight: 700; }
+  .text-page-content p { margin-bottom: 16px; }
+  .text-page-content ul { margin-left: 20px; margin-bottom: 16px; }
+  .text-page-content a { color: var(--blue); }
+  
+  body.dark-mode .footer-links a { color: var(--blue-light); }
+  body.dark-mode .footer-links a:hover { color: var(--saffron-light); }
+  body.dark-mode .text-page-content { color: var(--text); }
+  body.dark-mode .text-page-content h2, body.dark-mode .text-page-content h3 { color: var(--navy); }
 </style>
 </head>
 <body>
@@ -293,8 +309,7 @@
     <span style="font-size: 18px;">🎯</span> <span id="ui-eligibility-btn">मेरी पात्रता जांचें (Check Eligibility)</span>
   </button>
 </div>
-
-<div class="filter-section">
+  <div class="filter-section">
   <div class="filter-label" id="ui-cat-label">Category Filter:</div>
   <div class="filter-row">
     <button class="chip active" onclick="setCategory('all', this)" id="ui-cat-all">🏛️ All</button>
@@ -304,6 +319,7 @@
     <button class="chip" onclick="setCategory('women', this)">👩 Women & Child</button>
     <button class="chip" onclick="setCategory('employment', this)">💼 Employment</button>
     <button class="chip" onclick="setCategory('housing', this)">🏠 Housing</button>
+    <button class="chip" onclick="setCategory('documents', this)">📄 Certificates</button>
     <!-- Favorites Filter -->
     <button class="chip chip-fav" onclick="toggleSavedFilter(this)" id="ui-cat-saved">❤️ Saved Schemes</button>
   </div>
@@ -345,6 +361,9 @@
     <button class="state-btn" onclick="setState('la', this)">🏔️ Ladakh</button>
     <button class="state-btn" onclick="setState('ch', this)">🏙️ Chandigarh</button>
     <button class="state-btn" onclick="setState('py', this)">🏖️ Puducherry</button>
+    <button class="state-btn" onclick="setState('an', this)">🏝️ Andaman & Nicobar</button>
+    <button class="state-btn" onclick="setState('ld', this)">🐚 Lakshadweep</button>
+    <button class="state-btn" onclick="setState('dd', this)">🌊 DNH & DD</button>
   </div>
 </div>
 
@@ -360,6 +379,12 @@
 
 <footer>
   <p>© 2026 Sahayak India App | Designed for CSC Operators & Citizens</p>
+  <div class="footer-links">
+    <a onclick="openPageModal('about')">About Us</a>
+    <a onclick="openPageModal('privacy')">Privacy Policy</a>
+    <a onclick="openPageModal('disclaimer')">Disclaimer</a>
+    <a onclick="openPageModal('contact')">Contact Us</a>
+  </div>
 </footer>
 
 <!-- SCHEME DETAILS MODAL -->
@@ -443,10 +468,29 @@
             <option value="la">Ladakh</option>
             <option value="ch">Chandigarh</option>
             <option value="py">Puducherry</option>
+            <option value="an">Andaman & Nicobar</option>
+            <option value="ld">Lakshadweep</option>
+            <option value="dd">Dadra Nagar Haveli & Daman Diu</option>
           </select>
         </div>
         <button class="btn-primary" style="margin-top: 10px;" onclick="runEligibilityCheck()">Check Schemes</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATIC PAGE MODAL (AdSense Info) -->
+<div class="modal-overlay" id="pageModalOverlay" onclick="closeModalOutside(event, 'pageModalOverlay')">
+  <div class="modal" id="pageModal">
+    <div class="modal-head">
+      <div>
+        <h3 id="pageModalTitle">Page Title</h3>
+        <p id="pageModalSubtitle">Information</p>
+      </div>
+      <button class="close-btn" onclick="closeModal('pageModalOverlay')">✕</button>
+    </div>
+    <div class="modal-content-area" id="pageModalBodyArea">
+      <!-- Dynamic text content goes here -->
     </div>
   </div>
 </div>
@@ -1519,6 +1563,297 @@ const schemes = [
     howToApply: ['CHB (Chandigarh Housing Board) ki official website par check karein', 'Scheme aane par online form bharein aur lottery ka intezar karein'],
     officialUrl: 'https://chbonline.in', deadline: null, hasVideo: false,
     eligibility: { maxIncome: 1800000, gender: 'all', minAge: 18, maxAge: 70 }
+  },
+  // ═══ NAYI YOJNAYEIN (FINAL BATCH - ALL UTs COVERED) ═══
+  {
+    id: 109, state: 'an', category: 'health', icon: '🏝️',
+    title: 'ANISHI Health Scheme', subtitle: '₹5 Lakh Cover in Andaman',
+    desc: 'Andaman & Nicobar Islands ke pensioners aur garib parivaron ke liye mainland (Chennai/Kolkata) ke hospitals mein ₹5 Lakh tak ka muft ilaaj.',
+    docs: ['Islander Identity Card', 'Aadhaar Card', 'Income Certificate (< ₹3 Lakh)', 'Referral from GB Pant Hospital'],
+    howToApply: ['GB Pant Hospital (Port Blair) mein checkup karwayein', 'Doctor dwara refer kiye jane par ANISHI cell mein apply karein'],
+    officialUrl: 'https://andaman.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 300000, gender: 'all', minAge: 0, maxAge: 150 }
+  },
+  {
+    id: 110, state: 'ld', category: 'education', icon: '🐚',
+    title: 'Lakshadweep Scholarship', subtitle: 'Education Support for Islanders',
+    desc: 'Lakshadweep ke ST students ko mainland (kerala/karnataka) mein higher education ke liye hostel, tuition fee aur travel scholarship.',
+    docs: ['ST Certificate', 'Lakshadweep Domicile', 'College Admission Proof', 'Bank Passbook'],
+    howToApply: ['National Scholarship Portal (NSP) par apply karein', 'Directorate of Education, Lakshadweep se verify karwayein'],
+    officialUrl: 'https://scholarships.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 16, maxAge: 30 }
+  },
+  {
+    id: 111, state: 'dd', category: 'education', icon: '🚲',
+    title: 'Saraswati Vidya Yojana', subtitle: 'Free Cycles & Education for Girls',
+    desc: 'Dadra & Nagar Haveli aur Daman & Diu (DNHDD) mein betiyon ko school aane ke liye muft cycle aur free higher education.',
+    docs: ['Aadhaar Card', 'Domicile Certificate (DNHDD)', 'School ID Card', 'Income Certificate'],
+    howToApply: ['Apne school principal/headmaster se sampark karein', 'Education department DNH & DD mein offline form jama karein'],
+    officialUrl: 'https://dnh.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'female', minAge: 11, maxAge: 18 }
+  },
+  {
+    id: 112, state: 'central', category: 'education', icon: '🎓',
+    title: 'PM Vidyalaxmi Scheme', subtitle: 'Collateral-Free Education Loan',
+    desc: 'Top 860 colleges (IIT, NIT, IIM aadi) mein padhne wale students ko bina kisi guarantee ke ₹7.5 Lakh tak ka education loan. Garib students ko byaaj mein subsidy.',
+    docs: ['Aadhaar Card', 'College Admission Letter', 'PAN Card (Student & Parents)', 'Income Certificate (< ₹8 Lakh for subsidy)'],
+    howToApply: ['PM Vidyalaxmi portal (vidyalaxmi.co.in) par account banayein', 'Single form (CELAF) bharkar multiple banks mein apply karein'],
+    officialUrl: 'https://www.vidyalaxmi.co.in', deadline: null, hasVideo: true,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 16, maxAge: 35 }
+  },
+  {
+    id: 113, state: 'central', category: 'health', icon: '👵',
+    title: 'Senior Citizen Savings Scheme', subtitle: '8.2% High Interest for 60+',
+    desc: 'Bharat Sarkar ki sabse surakshit bachat yojana jisme 60 saal se upar ke buzurgon ko fixed deposit par 8.2% ka sabse zyada byaaj (interest) milta hai.',
+    docs: ['Aadhaar Card', 'PAN Card', 'Age Proof', 'Retirement Proof (agar 55-60 saal ke VRS pensioner hain)'],
+    howToApply: ['Nazdeeki Post Office ya kisi bhi Sarkari Bank mein SCSS form bharein', 'Khata kholkar paisa jama karein (Max ₹30 Lakh)'],
+    officialUrl: 'https://www.indiapost.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 60, maxAge: 150 }
+  },
+  {
+    id: 114, state: 'central', category: 'agriculture', icon: '🐟',
+    title: 'PM Matsya Sampada Yojana', subtitle: 'Subsidies for Fishermen',
+    desc: 'Mchuaron (Fishermen) ko nayi naav (boat), net, aur cold storage lagane ke liye 40% se 60% (SC/ST/Women) tak ki sarkari subsidy.',
+    docs: ['Aadhaar Card', 'Fisheries ID / KCC', 'Bank Passbook', 'Project Report'],
+    howToApply: ['State Fisheries Department office mein jayein', 'PMMSY portal ke tahat project approval karwayein'],
+    officialUrl: 'https://pmmsy.dof.gov.in', deadline: null, hasVideo: true,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 18, maxAge: 100 }
+  },
+  {
+    id: 115, state: 'central', category: 'education', icon: '🏫',
+    title: 'RTE 25% Admission Scheme', subtitle: 'Free Private School Admission',
+    desc: 'Right to Education (RTE) act ke tahat garib aur EWS/DG parivaron ke bacchon ka top Private Schools ki Class 1 ya Pre-school mein muft admission.',
+    docs: ['Aadhaar Card (Bache aur Parents ka)', 'Income Certificate (< ₹1 Lakh)', 'Birth Certificate', 'Caste Certificate (SC/ST/OBC)'],
+    howToApply: ['Apne state ke RTE portal (jaise rte.up.gov.in, edudel.nic.in) par jayein', 'Online lottery form bharein aur nazdeeki private school sunein'],
+    officialUrl: 'https://dsel.education.gov.in/rte', deadline: 'Varies by State', hasVideo: true,
+    eligibility: { maxIncome: 100000, gender: 'all', minAge: 3, maxAge: 7 }
+  },
+  // ═══ NAYI YOJNAYEIN (MEGA FINAL BATCH - 130 SCHEMES COMPLETION) ═══
+  {
+    id: 116, state: 'central', category: 'employment', icon: '⛏️',
+    title: 'MGNREGA Scheme', subtitle: '100 Days Employment Guarantee',
+    desc: 'Mahatma Gandhi NREGA ke tahat gaon ke har parivar ke ek sadasya ko saal mein 100 din ke aakushal (unskilled) kaam aur rozgar ki guarantee.',
+    docs: ['Aadhaar Card', 'Gram Panchayat Registration', 'Bank Passbook', 'Passport Photo'],
+    howToApply: ['Apne Gram Panchayat ya Sarpanch se sampark karein', 'Job Card ke liye aavedan karein', 'Kaam mangne par 15 din ke andar kaam milega'],
+    officialUrl: 'https://nrega.nic.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 18, maxAge: 100 }
+  },
+  {
+    id: 117, state: 'central', category: 'health', icon: '💊',
+    title: 'PM Janaushadhi Pariyojana', subtitle: '50-90% Cheap Medicines',
+    desc: 'Bhartiya Janaushadhi Kendra par aam market se 50% se 90% tak sasti aur high-quality generic dawaiyan milti hain.',
+    docs: ['Koi vishesh document nahi chahiye (Doctor ka prescription laagu)'],
+    howToApply: ['Janaushadhi Sugam app download karein', 'Nazdeeki Janaushadhi Kendra dhoondhein aur dawaiyan kharidein'],
+    officialUrl: 'https://janaushadhi.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 0, maxAge: 150 }
+  },
+  {
+    id: 118, state: 'central', category: 'health', icon: '🪪',
+    title: 'UDID Card', subtitle: 'Unique Disability ID',
+    desc: 'Divyangjan (Persons with Disabilities) ke liye ek universal digital ID card, jisse desh bhar mein sabhi sarkari suvidhaein bina purane papers ke milengi.',
+    docs: ['Aadhaar Card', 'Disability Certificate (Old)', 'Passport Photo', 'Signature/Thumb Impression'],
+    howToApply: ['Swavlamban Card portal par jayein', 'Online apply karein', 'CMO office/District hospital se verify karwayein'],
+    officialUrl: 'https://www.swavlambancard.gov.in', deadline: null, hasVideo: true,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 0, maxAge: 150 }
+  },
+  {
+    id: 119, state: 'central', category: 'health', icon: '👓',
+    title: 'Rashtriya Vayoshri Yojana', subtitle: 'Aids for Senior Citizens',
+    desc: 'BPL shreni ke varishth nagrikon (Senior Citizens) ko umar ke sath aane wali kamzoriyon ke liye muft chashma, hearing aid, aur wheelchair aadi.',
+    docs: ['Aadhaar Card', 'BPL Ration Card ya Income Proof', 'Medical Certificate (ALIMCO camp se)'],
+    howToApply: ['Zile mein lagne wale ALIMCO (Artificial Limbs Manufacturing Corp) camp mein hissa lein', 'Camp mein doctor se checkup karwayein'],
+    officialUrl: 'https://socialjustice.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 100000, gender: 'all', minAge: 60, maxAge: 150 }
+  },
+  {
+    id: 120, state: 'central', category: 'education', icon: '👩‍🎓',
+    title: 'Pragati Scholarship (AICTE)', subtitle: '₹50,000/year for Girls in Tech',
+    desc: 'Technical degree ya diploma (Engineering/Architecture) padhne wali ladkiyon ko protsahit karne ke liye AICTE dwara ₹50,000 saalana scholarship.',
+    docs: ['Aadhaar Card', 'Income Certificate (< ₹8 Lakh)', '10th/12th Marksheet', 'AICTE College Admission Proof'],
+    howToApply: ['National Scholarship Portal (NSP) par jayein', 'AICTE Pragati scheme chunein aur apply karein'],
+    officialUrl: 'https://scholarships.gov.in', deadline: '31 Oct 2026', hasVideo: false,
+    eligibility: { maxIncome: 800000, gender: 'female', minAge: 16, maxAge: 25 }
+  },
+  {
+    id: 121, state: 'central', category: 'education', icon: '♿',
+    title: 'Saksham Scholarship (AICTE)', subtitle: '₹50,000/year for Specially Abled',
+    desc: 'Technical education (Degree/Diploma) le rahe divyang (specially-abled, >40% disability) students ke liye ₹50,000 saalana financial support.',
+    docs: ['Disability Certificate (UDID)', 'Aadhaar Card', 'Income Certificate (< ₹8 Lakh)', 'College Admission Proof'],
+    howToApply: ['National Scholarship Portal (NSP) par online aavedan karein'],
+    officialUrl: 'https://scholarships.gov.in', deadline: '31 Oct 2026', hasVideo: false,
+    eligibility: { maxIncome: 800000, gender: 'all', minAge: 16, maxAge: 35 }
+  },
+  {
+    id: 122, state: 'central', category: 'employment', icon: '🧑‍🔧',
+    title: 'NAPS (Apprenticeship)', subtitle: 'Stipend with Industry Training',
+    desc: 'National Apprenticeship Promotion Scheme ke tahat yuvaon ko factory/company mein real-time training aur sarkari anudaan wala stipend.',
+    docs: ['Aadhaar Card', 'Educational Certificate (8th pass to Graduate)', 'Bank Account'],
+    howToApply: ['Apprenticeship India portal par register karein', 'Opportunities search karein aur apply karein'],
+    officialUrl: 'https://www.apprenticeshipindia.gov.in', deadline: null, hasVideo: true,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 14, maxAge: 35 }
+  },
+  {
+    id: 123, state: 'central', category: 'employment', icon: '🛡️',
+    title: 'Atal Bimit Vyakti Kalyan (ESIC)', subtitle: 'Unemployment Allowance',
+    desc: 'ESIC ke tahat insured employees ki naukri chhutne (Unemployment) par unhe unki average salary ka 50% bhatta 90 din tak milta hai.',
+    docs: ['ESIC Pehchan Card', 'Aadhaar Card', 'Bank Passbook', 'Affidavit of Unemployment'],
+    howToApply: ['ESIC portal par online claim generate karein', 'AB-1 form download karke aur bank details ESIC branch office mein jama karein'],
+    officialUrl: 'https://www.esic.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 18, maxAge: 60 }
+  },
+  {
+    id: 124, state: 'central', category: 'agriculture', icon: '🌿',
+    title: 'PKVY (Organic Farming)', subtitle: '₹50,000 Subsidy for Organic Agi',
+    desc: 'Paramparagat Krishi Vikas Yojana ke tahat kisaanon ko jaivik (organic) kheti karne, certification, aur marketing ke liye ₹50,000/Hectare subsidy.',
+    docs: ['Aadhaar Card', 'Khasra Khatauni (Land details)', 'Bank Passbook'],
+    howToApply: ['Apne gaon ke kisaanon ka ek cluster (50 acre) banayein', 'Local agriculture officer / KVK se sampark karein'],
+    officialUrl: 'https://pgsindia-ncof.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 18, maxAge: 100 }
+  },
+  {
+    id: 125, state: 'central', category: 'women', icon: '🥇',
+    title: 'Sovereign Gold Bond (SGB)', subtitle: 'Digital Gold with 2.5% Interest',
+    desc: 'RBI dwara issue kiye jane wale digital gold bonds. Sone (Gold) ke rate badhne ke fayde ke sath-sath, har saal 2.5% atirikt guaranteed byaaj (interest) milta hai.',
+    docs: ['PAN Card', 'Aadhaar Card', 'Bank/Demat Account'],
+    howToApply: ['Apne Bank, Post office ya Stock Broker (Zerodha/Groww) ke zariye online RBI SGB issue aane par kharidein'],
+    officialUrl: 'https://rbi.org.in', deadline: 'Issue Based', hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 18, maxAge: 100 }
+  },
+  {
+    id: 126, state: 'central', category: 'agriculture', icon: '📈',
+    title: 'Kisan Vikas Patra (KVP)', subtitle: 'Money Doubles in 115 Months',
+    desc: 'India Post ki behad popular aur surakshit investment scheme jisme lagaya gaya paisa 115 mahine (9 saal 7 mahine) mein exactly double (duguna) ho jata hai.',
+    docs: ['Aadhaar Card', 'PAN Card', 'Passport Size Photo'],
+    howToApply: ['Kisi bhi nazdeeki Post Office mein KVP form bharein', 'Cash ya cheque se paisa jama karein aur certificate prapt karein'],
+    officialUrl: 'https://www.indiapost.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 18, maxAge: 100 }
+  },
+  {
+    id: 127, state: 'central', category: 'employment', icon: '🏦',
+    title: 'Post Office MIS', subtitle: 'Guaranteed Monthly Income',
+    desc: 'Post Office Monthly Income Scheme mein ek baar paisa (lumpsum) jama karne par har mahine guaranteed aamdani (interest) aati rehti hai.',
+    docs: ['Aadhaar Card', 'PAN Card', 'Photo'],
+    howToApply: ['Nazdeeki Post office mein MIS khata (Single ya Joint) kholein', 'Maximum limit: ₹9 Lakh (Single), ₹15 Lakh (Joint)'],
+    officialUrl: 'https://www.indiapost.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 18, maxAge: 100 }
+  },
+  {
+    id: 128, state: 'central', category: 'employment', icon: '🏢',
+    title: 'CGTMSE Loan Guarantee', subtitle: 'Collateral Free Loan up to ₹5 Cr',
+    desc: 'MSME (Micro & Small Enterprises) ko bank se bina kisi zameen ya property ki guarantee ke ₹5 Crore tak ka business loan. Guarantee sarkar deti hai.',
+    docs: ['Udyam Registration', 'Aadhaar Card', 'Project Report', 'GST Registration (if applicable)'],
+    howToApply: ['Apne project plan ke sath bank jayein', 'Loan application mein CGTMSE coverage ki mang karein'],
+    officialUrl: 'https://www.cgtmse.in', deadline: null, hasVideo: true,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 18, maxAge: 70 }
+  },
+  {
+    id: 129, state: 'central', category: 'education', icon: '🔬',
+    title: 'INSPIRE Scholarship', subtitle: '₹80,000/year for Science Students',
+    desc: 'Science (B.Sc, M.Sc, Int. M.Sc) padhne wale desh ke top 1% meritorious students ko aage ki research ke liye ₹80,000 saalana scholarship.',
+    docs: ['12th Marksheet (Top 1% Board Rank)', 'Aadhaar Card', 'College Admission Proof/Endorsement'],
+    howToApply: ['Department of Science & Technology (DST) ke INSPIRE portal par online apply karein'],
+    officialUrl: 'https://online-inspire.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'all', minAge: 16, maxAge: 25 }
+  },
+  {
+    id: 130, state: 'central', category: 'women', icon: '🤰',
+    title: 'Surakshit Matritva Aashwasan (SUMAN)', subtitle: 'Free Maternity Care',
+    desc: 'Garbhavati (pregnant) mahilaon aur naye janme bacche (chhahe sick newborn ho) ka kisi bhi public health facility mein 100% muft ilaaj aur delivery.',
+    docs: ['Aadhaar Card', 'MCP (Mother Child Protection) Card'],
+    howToApply: ['Nazdeeki Sarkari Aspatal, CHC ya PHC mein jayein', 'SUMAN helpdesk/ASHA worker se sampark karein'],
+    officialUrl: 'https://nhm.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 9999999, gender: 'female', minAge: 18, maxAge: 50 }
+  },
+  // ═══ HARYANA DOCUMENTS & CERTIFICATES ═══
+  {
+    id: 131, state: 'haryana', category: 'documents', icon: '👨‍👩‍👧‍👦',
+    title: 'Parivar Pehchan Patra (PPP)', subtitle: 'Haryana Family ID',
+    desc: 'Haryana mein sabhi sarkari yojanaon (Pension, Ration, Scholarship) ka labh lene ke liye sabse zaruri 8-digit ID. Isme parivar ki verified aay (income) hoti hai.',
+    docs: ['Aadhaar Card (sabhi members ka)', 'Bank Passbook', 'Voter ID/PAN Card', 'Income/Occupation details'],
+    howToApply: ['meraparivar.haryana.gov.in par citizen login se apply karein', 'Ya nazdeeki CSC/Antyodaya Kendra par jayein'],
+    officialUrl: 'https://meraparivar.haryana.gov.in', deadline: null, hasVideo: true,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 0, maxAge: 150 }
+  },
+  {
+    id: 132, state: 'haryana', category: 'documents', icon: '📜',
+    title: 'Haryana Domicile Certificate', subtitle: 'Resident Certificate',
+    desc: 'Haryana ka sthayi niwasi (Permanent Resident) hone ka praman. Sarkari naukri, school/college admission aur subsidy ke liye zaruri.',
+    docs: ['Parivar Pehchan Patra (PPP)', 'Aadhaar Card', 'Ration Card', 'Voter ID', 'Sarpanch / MC ki verification report'],
+    howToApply: ['saralharyana.gov.in portal par citizen login banayein', 'Domicile certificate search karke apply karein', 'Ya CSC center se apply karwayein'],
+    officialUrl: 'https://saralharyana.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 0, maxAge: 150 }
+  },
+  {
+    id: 133, state: 'haryana', category: 'documents', icon: '💰',
+    title: 'Income Certificate (Aay Praman)', subtitle: 'Verified Income Proof',
+    desc: 'Parivar ki saalana aamdani ka praman. Scholarship, fee mafi, aur EWS/BPL yojanaon ka labh lene ke liye anivarya. (Ab ye PPP income based banta hai).',
+    docs: ['Parivar Pehchan Patra (PPP - Isme income verified honi chahiye)', 'Aadhaar Card'],
+    howToApply: ['Saral Haryana portal par jayein', 'Agar PPP mein income pehle se verified hai, toh turant certificate generate ho jayega'],
+    officialUrl: 'https://saralharyana.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 0, maxAge: 150 }
+  },
+  {
+    id: 134, state: 'haryana', category: 'documents', icon: '🔖',
+    title: 'Caste Certificate (Jati Praman)', subtitle: 'SC / BC / OBC Certificate',
+    desc: 'Anusuchit Jati (SC) aur Pichhda Varg (BCA/BCB) ke logo ke liye arakshan (Reservation) aur aayu seema mein chhoot lene ka adhikarik praman.',
+    docs: ['Parivar Pehchan Patra (PPP)', 'Aadhaar Card', 'Purana Caste Certificate ya Pita ka Certificate', 'Numberdar/Patwari verification'],
+    howToApply: ['Saral Haryana portal par apply karein', 'Tehsil office mein file jama karein ya CSC operator se karwayein'],
+    officialUrl: 'https://saralharyana.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 0, maxAge: 150 }
+  },
+  {
+    id: 135, state: 'haryana', category: 'documents', icon: '📑',
+    title: 'EWS Certificate', subtitle: 'Economically Weaker Section',
+    desc: 'General category ke aise garib parivar jinki aay ₹6 Lakh/saal se kam hai, unhe 10% arakshan (Sarkari naukri aur admission) ke liye EWS certificate.',
+    docs: ['Parivar Pehchan Patra (PPP)', 'Aadhaar Card', 'Patwari/Tehsildar dwara Property & Land verification', 'Income Certificate'],
+    howToApply: ['Saral Haryana par EWS Certificate select karein', 'Patwari se jameen (land) verified form upload karein'],
+    officialUrl: 'https://saralharyana.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 600000, gender: 'all', minAge: 18, maxAge: 150 }
+  },
+  {
+    id: 136, state: 'haryana', category: 'documents', icon: '👶',
+    title: 'Birth Certificate', subtitle: 'Janam Praman Patra',
+    desc: 'Bacche ke janam ka kanooni praman. Aadhaar card banwane, passport, aur school admission ke liye sabse pehla aur zaruri document.',
+    docs: ['Hospital ki discharge slip ya report', 'Mata-Pita ka Aadhaar Card', 'Parivar Pehchan Patra (PPP)', 'Marriage Certificate (Optional)'],
+    howToApply: ['saralharyana.gov.in par apply karein (21 din ke andar free)', 'Gaon mein Gram Panchayat aur shahar mein Nagar Nigam (MC) office jayein'],
+    officialUrl: 'https://saralharyana.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 0, maxAge: 1 }
+  },
+  {
+    id: 137, state: 'haryana', category: 'documents', icon: '🪦',
+    title: 'Death Certificate', subtitle: 'Mrityu Praman Patra',
+    desc: 'Kisi vyakti ki mrityu ka adhikarik praman. Property transfer, bank account settlement, insurance claim, aur pension band/shuru karane ke liye.',
+    docs: ['Hospital ya Shamshan Ghat ki rasid (slip)', 'Mratak (Deceased) ka Aadhaar Card', 'Aavedak ka Aadhaar', 'Parivar Pehchan Patra (PPP)'],
+    howToApply: ['Saral portal ke madhyam se apply karein', 'MC office ya Gram Sachiv ko report dein'],
+    officialUrl: 'https://saralharyana.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 0, maxAge: 150 }
+  },
+  {
+    id: 138, state: 'haryana', category: 'documents', icon: '💍',
+    title: 'Marriage Registration', subtitle: 'Vivah Panjikaran',
+    desc: 'Shadi (Marriage) ka kanooni praman patra. Passport banwane, joint bank account kholne, aur visa application ke liye ye document behad zaroori hai.',
+    docs: ['Pati-Patni dono ka Aadhaar', 'Umar ka praman (10th marksheet)', 'Shadi ka card', '2 Gawah (Witnesses) ke documents', 'Shadi ki 4-5 photos'],
+    howToApply: ['shaadi.edisha.gov.in par online form bharein', 'Fees jama karein aur appointment book karein', 'Pati, Patni aur gawahon ko Tehsildar/Marriage officer ke aage pesh hona hoga'],
+    officialUrl: 'https://shaadi.edisha.gov.in', deadline: null, hasVideo: true,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 18, maxAge: 150 }
+  },
+  {
+    id: 139, state: 'haryana', category: 'documents', icon: '👮',
+    title: 'Police Clearance Certificate (PCC)', subtitle: 'Character Certificate',
+    desc: 'Haryana Police dwara jari kiya gaya Charitra Praman Patra. Nayi sarkari/private job, thekedari, security guard job, aur foreign visa lene ke liye.',
+    docs: ['Aadhaar Card', 'Passport size photo', 'Parivar Pehchan Patra (PPP)', 'Sarpanch/MC se verified charitra praman (offline)'],
+    howToApply: ['Haryana Police ke HarSamay portal (haryanapolice.gov.in) par jayein', 'PCC option sunein, details bharein aur ₹50 fees katein', 'Local thane se police verification karegi'],
+    officialUrl: 'https://haryanapolice.gov.in', deadline: null, hasVideo: false,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 18, maxAge: 150 }
+  },
+  {
+    id: 140, state: 'haryana', category: 'documents', icon: '🚗',
+    title: 'Driving License (DL)', subtitle: 'Learner & Permanent License',
+    desc: 'Bina challan ke Motor gaadi chalane ke liye kanooni licence. Pehle Learner license banta hai, uske 1 mahine baad Permanent license ka test hota hai.',
+    docs: ['Aadhaar Card (Address & Age proof)', 'Medical Certificate (Form 1A - Doctor se)', 'Passport Size Photo', 'Blood Group detail'],
+    howToApply: ['parivahan.gov.in (Sarathi portal) par jayein', 'Learner License ke liye apply karein aur online test dein', 'Permanent ke liye RTA office / E-disha kendra mein driving test dein'],
+    officialUrl: 'https://parivahan.gov.in', deadline: null, hasVideo: true,
+    eligibility: { maxIncome: 99999999, gender: 'all', minAge: 16, maxAge: 150 }
   }
 ];
 
@@ -1571,7 +1906,7 @@ function toggleFavorite(e, id) {
 }
 
 function getCategoryLabel(cat) {
-  const labels = { agriculture:'🌾 Kisaan', education:'📚 Education', health:'🏥 Health', women:'👩 Women', employment:'💼 Employment', housing:'🏠 Housing' };
+  const labels = { agriculture:'🌾 Kisaan', education:'📚 Education', health:'🏥 Health', women:'👩 Women', employment:'💼 Employment', housing:'🏠 Housing', documents:'📄 Certificates' };
   return labels[cat] || cat;
 }
 function getStateLabel(st) {
@@ -1583,7 +1918,8 @@ function getStateLabel(st) {
     as: '🦏 Assam', hp: '🍎 Himachal', tn: '🌴 Tamil Nadu', ap: '🌶️ Andhra', 
     tg: '🏛️ Telangana', kl: '🥥 Kerala', jk: '🏔️ J&K', ga: '🏖️ Goa', sk: '🗻 Sikkim',
     tr: '🎋 Tripura', ml: '🌧️ Meghalaya', ar: '⛰️ Arunachal', mn: '🌸 Manipur',
-    mz: '🎋 Mizoram', nl: '🦅 Nagaland', la: '🏔️ Ladakh', ch: '🏙️ Chandigarh', py: '🏖️ Puducherry'
+    mz: '🎋 Mizoram', nl: '🦅 Nagaland', la: '🏔️ Ladakh', ch: '🏙️ Chandigarh', py: '🏖️ Puducherry',
+    an: '🏝️ Andaman', ld: '🐚 Lakshadweep', dd: '🌊 DNH & DD'
   };
   return labels[st] || st;
 }
@@ -1768,6 +2104,71 @@ function closeModal(modalId) {
 
 function closeModalOutside(e, modalId) {
   if (e.target === document.getElementById(modalId)) closeModal(modalId);
+}
+
+// ─── STATIC PAGES FOR ADSENSE ───
+const staticPages = {
+  about: {
+    title: "About Us", subtitle: "Learn more about Sahayak India",
+    content: `
+      <h2>About Sahayak India</h2>
+      <p>Welcome to <strong>Sahayak India</strong>, your trusted digital companion for finding and understanding Indian Government Schemes.</p>
+      <p>Our mission is simple: to bridge the information gap between the government and the citizens. We understand that finding accurate, state-wise, and category-wise details about government initiatives can be overwhelming. Sahayak India aggregates all this data into a simple, easy-to-use, and multi-lingual platform.</p>
+      <p>Whether you are a Common Service Centre (CSC) operator helping rural citizens, a student looking for scholarships, or a farmer seeking financial aid, our platform is built to empower you with the right information at the right time.</p>
+    `
+  },
+  privacy: {
+    title: "Privacy Policy", subtitle: "How we handle your data",
+    content: `
+      <h2>Privacy Policy</h2>
+      <p>At Sahayak India, accessible from our platform, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by us and how we use it.</p>
+      <h3>Information Collection</h3>
+      <p>We <strong>do not</strong> collect any personal identification information (like Name, Aadhaar number, or Bank Details) on our servers. The "Eligibility Checker" tool processes your input (Age, Income, Gender) strictly locally within your browser to filter schemes and does not transmit this data to any external server.</p>
+      <h3>Local Storage</h3>
+      <p>We use your browser's Local Storage solely to save your "Favorite" schemes so that you can access them easily during your next visit. This data remains on your device securely.</p>
+      <h3>External Links</h3>
+      <p>Our website contains links to official government portals. We have no control over the content and privacy policies of these external sites. We encourage you to read their privacy policies when you visit them.</p>
+    `
+  },
+  disclaimer: {
+    title: "Disclaimer", subtitle: "Important Legal Information",
+    content: `
+      <h2>Disclaimer</h2>
+      <p style="font-weight: bold; color: var(--red); background: #fef2f2; padding: 14px; border-radius: 8px; border: 1px solid #fecaca; line-height: 1.5;">All information on this website is published in good faith and for general information purpose only. This is not an official government website and is not affiliated with any government authority. We do not make any warranties about the completeness, reliability, and accuracy of this government scheme information. Please verify with official government websites.</p>
+      <p>Sahayak India acts strictly as an informational directory. The application links ("Official Portal" buttons) provided in the scheme details redirect users to external official government websites (.gov.in, .nic.in, etc.).</p>
+      <p>Any action you take upon the information you find on this website is strictly at your own risk. Sahayak India will not be liable for any losses and/or damages in connection with the use of our website.</p>
+    `
+  },
+  contact: {
+    title: "Contact Us", subtitle: "Get in touch with the team",
+    content: `
+      <h2>Contact Us</h2>
+      <p>We value your feedback and are always looking to improve Sahayak India. If you have any questions, suggestions for new schemes, or notice any incorrect information, please do not hesitate to contact us.</p>
+      <div style="background: var(--gray); padding: 16px; border-radius: 12px; margin-top: 16px; border: 1px solid #e2e8f0;">
+        <p style="margin-bottom: 8px;"><strong>📧 Email:</strong> support@sahayakindia.in (Demo)</p>
+        <p style="margin-bottom: 0;"><strong>📍 Address:</strong> Hisar, Haryana, India - 125001</p>
+      </div>
+      <p style="margin-top: 16px; font-size: 13px; color: var(--muted);">Please note: We do not process government applications directly. Do not share your sensitive personal documents with us over email.</p>
+    `
+  }
+};
+
+function openPageModal(pageKey) {
+  const page = staticPages[pageKey];
+  document.getElementById('pageModalTitle').textContent = page.title;
+  document.getElementById('pageModalSubtitle').textContent = page.subtitle;
+  document.getElementById('pageModalBodyArea').innerHTML = `<div class="text-page-content">${page.content}</div>`;
+  
+  // Apply dark mode specific styling tweaks to dynamically generated content if needed
+  if(document.body.classList.contains('dark-mode')) {
+    const dBox = document.querySelector('#pageModalBodyArea .text-page-content div');
+    const warningBox = document.querySelector('#pageModalBodyArea p[style*="background: #fef2f2"]');
+    if(dBox) { dBox.style.background = '#0f172a'; dBox.style.borderColor = '#334155'; }
+    if(warningBox) { warningBox.style.background = '#7f1d1d'; warningBox.style.borderColor = '#991b1b'; warningBox.style.color = '#fecaca'; }
+  }
+
+  document.getElementById('pageModalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 
 // ─── INITIALIZE ───
