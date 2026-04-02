@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahayak India – सहायक इंडिया</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --saffron-light: #FF8C38;
+    --green: #138808;
+    --green-light: #1AAD0A;
+    --navy: #1a237e;
+    --blue: #1565C0;
+    --blue-light: #42A5F5;
+    --white: #FFFFFF;
+    --cream: #FFF8F0;
+    --gray: #f0f4f8;
+    --text: #1a1a2e;
+    --muted: #6B7280;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif;
+    background: var(--gray);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #FF6B00 0%, #FF8C38 40%, #1565C0 100%);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1000px; margin: auto;
+    padding: 12px 20px;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: white; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .logo-text h1 { font-size: 22px; color: white; font-weight: 800; line-height: 1; margin-bottom: 2px;}
+  .logo-text p { font-size: 12px; color: rgba(255,255,255,0.9); font-weight: 500; }
+  .tricolor-bar { display: flex; gap: 4px; align-items: center; }
+  .tc { width: 8px; height: 32px; border-radius: 4px; }
+  .tc1 { background: #FF9933; }
+  .tc2 { background: white; }
+  .tc3 { background: #138808; }
+
+  /* ─── HERO SEARCH ─── */
+  .hero {
+    background: linear-gradient(160deg, #fff8f0 0%, #e8f4fd 100%);
+    padding: 32px 20px 24px;
+    text-align: center;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .hero h2 { font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .search-box {
+    display: flex; gap: 8px;
+    max-width: 650px; margin: 0 auto;
+    background: white; padding: 6px; border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  .search-box input {
+    flex: 1; padding: 12px 16px;
+    border: none; border-radius: 12px;
+    font-size: 15px; font-family: inherit;
+    background: transparent; outline: none;
+  }
+  .search-box button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--saffron), #e55a00);
+    color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: transform 0.15s;
+  }
+  .search-box button:active { transform: scale(0.96); }
+
+  /* ─── FILTERS & STATES ─── */
+  .filter-section {
+    max-width: 1000px; margin: 0 auto; padding: 20px 20px 0;
+  }
+  .filter-row {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .filter-label {
+    width: 100%; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: -4px; text-transform: uppercase;
+  }
+  .chip {
+    padding: 8px 18px; border-radius: 50px;
+    border: 2px solid #e2e8f0; background: white;
+    font-size: 14px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: all 0.2s; color: var(--text);
+  }
+  .chip.active { background: var(--navy); color: white; border-color: var(--navy); }
+  .chip:hover:not(.active) { border-color: var(--saffron-light); }
+  
+  .state-btn {
+    padding: 8px 18px; border-radius: 50px;
+    border: 2px solid #d1d5db; background: white;
+    font-size: 13px; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: all 0.2s; color: var(--text);
+  }
+  .state-btn.active { background: var(--green); color: white; border-color: var(--green); }
+  .state-btn:hover:not(.active) { border-color: var(--green-light); }
+
+  /* ─── MAIN CONTENT ─── */
+  .main { max-width: 1000px; margin: 0 auto; padding: 20px; }
+  .section-title {
+    font-size: 18px; font-weight: 800; color: var(--navy);
+    margin: 10px 0 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(to right, var(--saffron), transparent);
+    border-radius: 2px;
+  }
+
+  /* ─── SCHEME CARDS ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .scheme-card {
+    background: white; border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e2e8f0;
+    display: flex; flex-direction: column;
+  }
+  .scheme-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); border-color: var(--blue-light); }
+  .card-header {
+    padding: 16px 20px 12px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .card-icon {
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0; background: #f0f4f8;
+  }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .card-subtitle { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .card-body { padding: 0 20px 16px; flex-grow: 1; }
+  .card-desc { font-size: 14px; color: #4B5563; line-height: 1.5; }
+  .card-footer {
+    padding: 12px 20px; background: #f8fafc; border-top: 1px solid #f0f4f8;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 50px; }
+  .badge-central { background: #dbeafe; color: #1d4ed8; }
+  .badge-state { background: #dcfce7; color: #166534; }
+  .badge-category { background: #fef3c7; color: #92400e; }
+  .btn-detail {
+    margin-left: auto; padding: 6px 16px;
+    background: var(--navy); color: white;
+    border: none; border-radius: 8px;
+    font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+
+  /* ─── MODAL & CHAT UI ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(10,10,30,0.6); z-index: 200;
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 24px;
+    width: 100%; max-width: 600px; height: 90vh; max-height: 800px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 20px 24px; background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white; display: flex; align-items: flex-start; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .modal-head h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px;}
+  .modal-head p { font-size: 13px; opacity: 0.8; }
+  .close-btn {
+    background: rgba(255,255,255,0.2); border: none; color: white;
+    width: 32px; height: 32px; border-radius: 8px;
+    font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  
+  .modal-content-area {
+    display: flex; flex-direction: column; overflow-y: auto; flex-grow: 1;
+    background: #f8fafc;
+  }
+
+  /* Info Section inside Modal */
+  .scheme-details-card {
+    background: white; margin: 16px; padding: 20px; border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
+  }
+  .info-section { margin-bottom: 20px; }
+  .info-section:last-child { margin-bottom: 0; }
+  .info-section h4 {
+    font-size: 14px; font-weight: 800; color: var(--saffron);
+    text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .info-list { list-style: none; }
+  .info-list li {
+    font-size: 14px; color: var(--text); padding: 8px 0; border-bottom: 1px dashed #e2e8f0;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .info-list li::before { content: '✅'; font-size: 12px; margin-top: 2px; }
+  .step-list { list-style: none; counter-reset: steps; }
+  .step-list li {
+    font-size: 14px; color: var(--text); padding: 8px 0 8px 36px;
+    position: relative; border-bottom: 1px dashed #e2e8f0;
+  }
+  .step-list li::before {
+    content: counter(steps); position: absolute; left: 0; top: 8px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #e0e7ff; color: var(--blue);
+    font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+  .action-buttons { display: flex; gap: 10px; margin-top: 16px; }
+  .btn-primary {
+    flex: 1; padding: 12px; background: var(--green); color: white;
+    text-align: center; text-decoration: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700;
+  }
+  .btn-outline {
+    flex: 1; padding: 12px; background: white; color: var(--navy);
+    text-align: center; text-decoration: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; border: 2px solid var(--navy);
+  }
+
+  /* Chatbot Section */
+  .chat-container {
+    background: white; display: flex; flex-direction: column;
+    border-top: 1px solid #e2e8f0; flex-shrink: 0;
+  }
+  .chat-header {
+    padding: 10px 16px; background: #fff8f0; border-bottom: 1px solid #ffe4cc;
+    font-size: 13px; font-weight: 700; color: #d97706; display: flex; align-items: center; gap: 6px;
+  }
+  .chat-history {
+    max-height: 250px; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px; background: #fafafa;
+  }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+  .msg.bot { background: white; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--blue-light); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+  
+  .chat-input-area {
+    display: flex; padding: 12px 16px; gap: 10px; background: white; border-top: 1px solid #e2e8f0;
+  }
+  .chat-input-area input {
+    flex: 1; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 50px;
+    font-family: inherit; font-size: 14px; outline: none;
+  }
+  .chat-input-area input:focus { border-color: var(--blue); }
+  .chat-input-area button {
+    width: 44px; height: 44px; border-radius: 50%; border: none;
+    background: var(--saffron); color: white; font-size: 18px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+
+  .loading-dots { display: inline-flex; gap: 4px; }
+  .loading-dots span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted); animation: dot 1.4s infinite;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dot { 0%,80%,100%{opacity:0.3} 40%{opacity:1} }
+
+  .empty-state { text-align: center; padding: 60px 20px; display: none; }
+  .empty-state.show { display: block; }
+
+  footer { text-align: center; padding: 24px; font-size: 13px; color: var(--muted); margin-top: 40px; }
+
+  @media (max-width: 600px) {
+    .modal { height: 100vh; max-height: 100vh; border-radius: 0; }
+    .modal-head { border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🇮🇳</div>
+      <div class="logo-text">
+        <h1>Sahayak India</h1>
+        <p>Government Schemes & Forms Portal</p>
+      </div>
+    </div>
+    <div class="tricolor-bar">
+      <div class="tc tc1"></div>
+      <div class="tc tc2"></div>
+      <div class="tc tc3"></div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>सरकारी योजनाएं और फॉर्म्स, अब आपकी भाषा में</h2>
+  <p>Search by scheme name, document type, or applicant category</p>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search (e.g., Kisaan, Scholarship, Awas, UP...)" oninput="filterSchemes()" />
+    <button onclick="filterSchemes()">खोजें</button>
+  </div>
+</div>
+
+<div class="filter-section">
+  <div class="filter-label">Category Filter:</div>
+  <div class="filter-row">
+    <button class="chip active" onclick="setCategory('all', this)">🏛️ All</button>
+    <button class="chip" onclick="setCategory('agriculture', this)">🌾 Kisaan (Agriculture)</button>
+    <button class="chip" onclick="setCategory('education', this)">📚 Education</button>
+    <button class="chip" onclick="setCategory('health', this)">🏥 Health</button>
+    <button class="chip" onclick="setCategory('women', this)">👩 Women & Child</button>
+    <button class="chip" onclick="setCategory('employment', this)">💼 Employment</button>
+    <button class="chip" onclick="setCategory('housing', this)">🏠 Housing</button>
+  </div>
+
+  <div class="filter-label" style="margin-top: 10px;">State Filter:</div>
+  <div class="filter-row">
+    <button class="state-btn active" onclick="setState('all', this)">🗺️ All India</button>
+    <button class="state-btn" onclick="setState('central', this)">🏛️ Central Govt</button>
+    <button class="state-btn" onclick="setState('up', this)">🏹 Uttar Pradesh</button>
+    <button class="state-btn" onclick="setState('haryana', this)">🌿 Haryana</button>
+    <button class="state-btn" onclick="setState('delhi', this)">🏙️ Delhi</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="section-title" id="resultsTitle">📋 Available Schemes</div>
+  <div class="cards-grid" id="schemesGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <div style="font-size: 48px; margin-bottom: 10px;">🔍</div>
+    <h3>Koi yojana nahi mili</h3>
+    <p>Kripya dusre keywords search karein ya filter change karein.</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Sahayak India App | Designed for CSC Operators & Citizens</p>
+  <p style="margin-top:4px; font-weight: 600; color: var(--navy)">⚡ AI Assistant Powered by Google Gemini</p>
+</footer>
+
+<!-- MODAL WITH CHAT -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Scheme Name</h3>
+        <p id="modalSubtitle">Details</p>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    
+    <div class="modal-content-area" id="modalBodyArea">
+      <!-- Dynamic Content goes here -->
+    </div>
+
+    <!-- AI Chatbot Area fixed at bottom of modal -->
+    <div class="chat-container">
+      <div class="chat-header">✨ Sahayak AI: Is form ya scheme ke baare mein kuch bhi puchein!</div>
+      <div class="chat-history" id="chatHistory">
+        <div class="msg bot">Namaste! Main Sahayak AI hu. Upar di gayi scheme ka form bharne ya documents ko lekar koi doubt hai? Type karein.</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="aiInput" placeholder="Apna sawal yahan likhein..." onkeypress="handleEnter(event)" />
+        <button onclick="askAI()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── API CONFIGURATION ─────────────────────────────────────────
+// API key injected by environment
+const apiKey = ""; 
+
+// ─── EXTENDED SCHEME DATABASE ──────────────────────────────────
+const schemes = [
+  // ═══ CENTRAL ═══
+  {
+    id: 1, state: 'central', category: 'health', icon: '🏥',
+    title: 'Ayushman Bharat PM-JAY', subtitle: 'Free Health Insurance up to ₹5 Lakhs',
+    desc: 'Garib parivaron ko saal ka 5 lakh tak ka muft ilaaj kisi bhi empanelled hospital mein.',
+    docs: ['Aadhaar Card', 'Ration Card', 'Active Mobile Number', 'Income Certificate (optional)'],
+    howToApply: ['Nazdeeki CSC centre jayen', 'Aadhaar eKYC karwayen', 'Ayushman Card (Golden Card) download karein'],
+    officialUrl: 'https://pmjay.gov.in', helpline: '14555'
+  },
+  {
+    id: 2, state: 'central', category: 'agriculture', icon: '🌾',
+    title: 'PM Kisan Samman Nidhi', subtitle: '₹6000 Yearly Support for Farmers',
+    desc: 'Chhote kisanon ke bank khate mein seedhe ₹2000 ki teen kisht (Total ₹6000) saalana jama kiye jaate hain.',
+    docs: ['Aadhaar Card', 'Bank Passbook (Aadhaar Seeded)', 'Zameen ke kagaz (Khatauni)'],
+    howToApply: ['PM Kisan Portal par jayein', 'New Farmer Registration par click karein', 'Details bharein aur submit karein'],
+    officialUrl: 'https://pmkisan.gov.in', helpline: '155261'
+  },
+  {
+    id: 3, state: 'central', category: 'housing', icon: '🏠',
+    title: 'PM Awas Yojana (PMAY-G)', subtitle: 'Pukka House for Rural Poor',
+    desc: 'Kachhe gharon mein rehne walo ko pakka ghar banane ke liye ₹1.20 lakh ki sahayata.',
+    docs: ['Aadhaar Card', 'Job Card (MGNREGA)', 'Bank Account', 'Swachh Bharat Mission Number'],
+    howToApply: ['Apne Gram Panchayat ya Block office se sampark karein', 'SECC list mein naam check karein'],
+    officialUrl: 'https://pmayg.nic.in', helpline: '1800-11-6446'
+  },
+  // ═══ UTTAR PRADESH (NEW) ═══
+  {
+    id: 4, state: 'up', category: 'women', icon: '👰',
+    title: 'UP Kanya Sumangala Yojana', subtitle: 'Beti ke janam se padhai tak support',
+    desc: 'Beti ke janam se lekar graduation tak 6 alag-alag stages mein total ₹15,000 ki aarthik sahayata.',
+    docs: ['Beti ka janam praman patra (Birth Certificate)', 'Mata-Pita ka Aadhaar', 'UP ka Niwas Praman Patra (Domicile)', 'Bank Passbook', 'Income Certificate (< 3 Lakh)'],
+    howToApply: ['MKSY UP portal par jayein', 'Citizen Login create karein', 'Beti ki details aur documents upload karein'],
+    officialUrl: 'https://mksy.up.gov.in', helpline: '18008330100'
+  },
+  {
+    id: 5, state: 'up', category: 'education', icon: '💻',
+    title: 'UP Free Smartphone/Tablet Yojana', subtitle: 'Swami Vivekananda Yuva Sashaktikaran',
+    desc: 'Graduation, Post-Graduation, ya Diploma kar rahe students ko muft smartphone ya tablet diya jata hai.',
+    docs: ['Aadhaar Card', 'College ID Card', 'Previous year Marksheet', 'Passport Photo'],
+    howToApply: ['Online aavedan ki zaroorat nahi hai', 'College admin khud DigiShakti portal par data upload karte hain'],
+    officialUrl: 'https://digishakti.up.gov.in', helpline: 'College Helpdesk'
+  },
+  // ═══ HARYANA ═══
+  {
+    id: 6, state: 'haryana', category: 'employment', icon: '🎓',
+    title: 'Saksham Yuva Yojana', subtitle: 'Unemployment Allowance & Honorarium',
+    desc: 'Berozgar graduates (₹3000/mo) aur PGs (₹9000/mo) ko bhatta. Saath mein 100 ghante ka kaam.',
+    docs: ['PPP (Parivar Pehchan Patra)', 'Aadhaar Card', 'Haryana Domicile', 'Degree/Marksheet', 'Employment Exchange Reg.'],
+    howToApply: ['hreyahs.gov.in par register karein', 'Qualification details dalein', 'File Employment Office mein jama karein'],
+    officialUrl: 'https://hreyahs.gov.in', helpline: '0172-2560226'
+  },
+  {
+    id: 7, state: 'haryana', category: 'health', icon: '💊',
+    title: 'Chirayu Haryana Yojana', subtitle: 'Free Treatment up to ₹5 Lakh',
+    desc: 'Jin parivaron ki aay (income) ₹1.80 lakh se kam hai PPP mein, unhe PMJAY jaisa muft ilaaj.',
+    docs: ['Family ID (PPP)', 'Aadhaar Card'],
+    howToApply: ['CSC centre jayein aur Chirayu Card (Ayushman) banwayein', 'Hospital mein card dikhayein'],
+    officialUrl: 'https://chirayuayushmanharyana.gov.in', helpline: '14555'
+  },
+  // ═══ DELHI ═══
+  {
+    id: 8, state: 'delhi', category: 'women', icon: '🚇',
+    title: 'Delhi Free Bus Travel (Pink Ticket)', subtitle: 'Free DTC Bus Travel for Women',
+    desc: 'Delhi mein mahilaon ke liye DTC aur Cluster buses mein yatra bilkul muft hai.',
+    docs: ['Koi document zaroori nahi bus mein chadhne ke liye'],
+    howToApply: ['Bus conductor se Pink Ticket mangein'],
+    officialUrl: 'https://transport.delhi.gov.in', helpline: 'N/A'
+  },
+  {
+    id: 9, state: 'delhi', category: 'employment', icon: '🪪',
+    title: 'Delhi Rozgar Bazaar', subtitle: 'Job Portal for Delhiites',
+    desc: 'Delhi sarakar ka official portal jahan private companies job post karti hain aur log apply kar sakte hain.',
+    docs: ['Resume/CV', 'Mobile Number for OTP'],
+    howToApply: ['jobs.delhi.gov.in par jayein', 'Candidate profile banayein', 'Jobs ke liye apply karein aur HR ko call karein'],
+    officialUrl: 'https://jobs.delhi.gov.in', helpline: '1031'
+  }
+];
+
+// ─── UI LOGIC ──────────────────────────────────────────────────
+let activeCategory = 'all';
+let activeState = 'all';
+
+function setCategory(cat, el) {
+  activeCategory = cat;
+  document.querySelectorAll('.filter-row:first-of-type .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderSchemes();
+}
+
+function setState(state, el) {
+  activeState = state;
+  document.querySelectorAll('.filter-row:last-of-type .state-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderSchemes();
+}
+
+function filterSchemes() { renderSchemes(); }
+
+function getCategoryLabel(cat) {
+  const labels = { agriculture:'🌾 Kisaan', education:'📚 Education', health:'🏥 Health', women:'👩 Women', employment:'💼 Employment', housing:'🏠 Housing' };
+  return labels[cat] || cat;
+}
+
+function getStateLabel(st) {
+  const labels = { central:'🏛️ Central', up:'🏹 UP', haryana:'🌿 Haryana', delhi:'🏙️ Delhi' };
+  return labels[st] || st;
+}
+
+function renderSchemes() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const grid = document.getElementById('schemesGrid');
+  const empty = document.getElementById('emptyState');
+  const title = document.getElementById('resultsTitle');
+
+  let filtered = schemes.filter(s => {
+    const matchCat = activeCategory === 'all' || s.category === activeCategory;
+    const matchState = activeState === 'all' || s.state === activeState;
+    const matchQuery = !query || 
+      s.title.toLowerCase().includes(query) || 
+      s.subtitle.toLowerCase().includes(query) || 
+      s.desc.toLowerCase().includes(query);
+    return matchCat && matchState && matchQuery;
+  });
+
+  title.innerHTML = `📋 Results <span style="background:#e0f2fe;color:#0369a1;padding:2px 10px;border-radius:50px;font-size:13px;margin-left:6px">${filtered.length} found</span>`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.add('show');
+    return;
+  }
+  empty.classList.remove('show');
+
+  grid.innerHTML = filtered.map((s, i) => `
+    <div class="scheme-card" onclick="openModal(${s.id})">
+      <div class="card-header">
+        <div class="card-icon">${s.icon}</div>
+        <div>
+          <div class="card-title">${s.title}</div>
+          <div class="card-subtitle">${s.subtitle}</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">${s.desc}</div>
+      </div>
+      <div class="card-footer">
+        <span class="badge badge-state">${getStateLabel(s.state)}</span>
+        <span class="badge badge-category">${getCategoryLabel(s.category)}</span>
+        <button class="btn-detail">Form dekhein →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── MODAL LOGIC ───────────────────────────────────────────────
+let currentScheme = null;
+
+function openModal(id) {
+  const s = schemes.find(x => x.id === id);
+  if (!s) return;
+  currentScheme = s;
+
+  document.getElementById('modalTitle').textContent = s.title;
+  document.getElementById('modalSubtitle').textContent = s.subtitle;
+
+  document.getElementById('modalBodyArea').innerHTML = `
+    <div class="scheme-details-card">
+      <div class="info-section">
+        <h4>📄 Zaroori Documents (Required)</h4>
+        <ul class="info-list">
+          ${s.docs.map(d => `<li>${d}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="info-section">
+        <h4>📝 Form Kaise Bharein (Steps)</h4>
+        <ol class="step-list">
+          ${s.howToApply.map(step => `<li>${step}</li>`).join('')}
+        </ol>
+      </div>
+      
+      <div class="action-buttons">
+        <a href="${s.officialUrl}" target="_blank" class="btn-primary">🌐 Apply / Official Portal</a>
+        <a href="#" class="btn-outline">📥 Download Blank Form</a>
+      </div>
+    </div>
+  `;
+
+  // Reset Chat
+  document.getElementById('chatHistory').innerHTML = `
+    <div class="msg bot">Namaste! Main Sahayak AI hu. <b>${s.title}</b> ka form bharne ya documents ko lekar koi doubt hai? Type karein.</div>
+  `;
+  document.getElementById('aiInput').value = '';
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function handleEnter(e) {
+  if (e.key === 'Enter') askAI();
+}
+
+// ─── GEMINI AI INTEGRATION ─────────────────────────────────────
+async function fetchWithRetry(url, options, retries = 5) {
+  const delays = [1000, 2000, 4000, 8000, 16000];
+  for (let i = 0; i < retries; i++) {
+    try {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+      return await response.json();
+    } catch (err) {
+      if (i === retries - 1) throw err;
+      await new Promise(res => setTimeout(res, delays[i]));
+    }
+  }
+}
+
+async function askAI() {
+  const inputEl = document.getElementById('aiInput');
+  const question = inputEl.value.trim();
+  if (!question || !currentScheme) return;
+
+  const chatHistory = document.getElementById('chatHistory');
+  
+  // Add User Message
+  chatHistory.innerHTML += `<div class="msg user">${question}</div>`;
+  inputEl.value = '';
+  
+  // Add Loading Indicator
+  const loaderId = 'loader-' + Date.now();
+  chatHistory.innerHTML += `
+    <div class="msg bot" id="${loaderId}">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  `;
+  chatHistory.scrollTop = chatHistory.scrollHeight;
+
+  const systemPrompt = `Tum ek expert CSC (Common Service Centre) operator assistant ho jiska naam 'Sahayak' hai. Tumhara kaam logo ko India ki government schemes, form bharne ka tarika, aur required documents ke baare mein guide karna hai. 
+Neeche ek specific scheme ki details di gayi hai:
+Scheme Name: ${currentScheme.title}
+State: ${currentScheme.state}
+Description: ${currentScheme.desc}
+Documents Required: ${currentScheme.docs.join(', ')}
+How to Apply: ${currentScheme.howToApply.join(' -> ')}
+Official Portal: ${currentScheme.officialUrl}
+
+User ka sawal is scheme se related hai.
+Instructions for response:
+1. Jawab Hinglish (Hindi written in English alphabet) mein do.
+2. Complicated terms ko simple language mein samjhao.
+3. Agar user puche ki form kahan bhare, toh official portal ya CSC ka rasta batao.
+4. Response short aur point-to-point rakho (max 3-4 short sentences).
+5. Sirf text do, markdown formatting (* ya #) ka use kam se kam karo.`;
+
+  const payload = {
+    contents: [{ parts: [{ text: question }] }],
+    systemInstruction: { parts: [{ text: systemPrompt }] }
+  };
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+  try {
+    const result = await fetchWithRetry(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const botMsg = result.candidates?.[0]?.content?.parts?.[0]?.text || "Maafi chahunga, main abhi theek se samajh nahi paya. Kripya apna sawal thoda aur clear likhein.";
+    
+    // Replace loader with actual message
+    document.getElementById(loaderId).outerHTML = `<div class="msg bot">${botMsg}</div>`;
+  } catch (error) {
+    document.getElementById(loaderId).outerHTML = `<div class="msg bot" style="color:red;">⚠️ Server network error. Thodi der baad wapas try karein.</div>`;
+  }
+  
+  chatHistory.scrollTop = chatHistory.scrollHeight;
+}
+
+// ─── INITIALIZE ────────────────────────────────────────────────
+renderSchemes();
+</script>
+</body>
+</html>
